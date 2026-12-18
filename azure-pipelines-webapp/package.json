@@ -1,0 +1,1 @@
+{"description":"A tiny dependency-free web app for practicing Azure Pipelines CI.","engines":{"node":">=20"},"name":"azure-pipelines-webapp","private":true,"scripts":{"start":"node server.js","test":"node --test"},"type":"commonjs","version":"1.0.0"}

@@ -1,0 +1,21 @@
+name: Pipeline Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Azure Pipelines
+    runs-on: ubuntu-latest
+    steps:
+      - name: Azure Pipelines
+        uses: Azure/pipelines@v1
+        with:
+          azure-devops-project-url: https://dev.azure.com/ehji5532/Agile%20project/
+          azrure-pipeline-name: "masahiro4875.az400-test"
+          azure-devops-token: ${{ secrets.AZURE_DEVOPS_TOKNE }}

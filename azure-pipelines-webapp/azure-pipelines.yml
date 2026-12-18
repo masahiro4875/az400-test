@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - azure-pipelines-webapp/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  nodeVersion: "22.x"
+  appDirectory: "$(Build.SourcesDirectory)/azure-pipelines-webapp"
+
+steps:
+  - task: CopyFiles@2
+    displayName: Copy app files to artifact staging directory
+    inputs:
+      SourceFolder: "$(appDirectory)"
+      Contents: |
+        package.json
+        server.js
+        public/**
+      TargetFolder: "$(Build.ArtifactStagingDirectory)"
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish web app artifact
+    inputs:
+      PathtoPublish: "$(Build.ArtifactStagingDirectory)"
+      ArtifactName: "webapp"
+      publishLocation: "Container"
